@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정책금융파트너스.kr</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F6;
+    --text: #111214;
+    --quiet: #5C626C;
+    --faint: #8D949E;
+    --key: #16324F;
+    --key-hover: #0F243A;
+    --on-key: #FFFFFF;
+    --accent-soft: #E9EFF6;
+    --accent-text: #16324F;
+    --ok: #1E7B4F;
+    --ok-soft: #E7F5EE;
+    --warn: #8A5A00;
+    --warn-soft: #FDF3DF;
+    --err: #B3261E;
+    --radius-card: 20px;
+    --radius-sm: 12px;
+    --maxw: 960px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #191B20;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B0B5C0;
+      --faint: #787F8C;
+      --key: #E7EEF7;
+      --key-hover: #FFFFFF;
+      --on-key: #101822;
+      --accent-soft: rgb(156 188 228 / .16);
+      --accent-text: #C6D9F2;
+      --ok: #6ED49F;
+      --ok-soft: rgb(110 212 159 / .14);
+      --warn: #F0C46B;
+      --warn-soft: rgb(240 196 107 / .14);
+      --err: #F28B82;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .topbar-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--key);
+    display: inline-block;
+  }
+  .nav-links {
+    display: none;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--quiet);
+  }
+  .nav-links a:hover { color: var(--text); }
+  .top-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .top-cta:active { transform: scale(.97); }
+
+  main {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 12px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 24px 20px;
+  }
+
+  .hero {
+    background: #132A43;
+    background-image: radial-gradient(120% 90% at 90% 10%, rgb(68 118 175 / .45), transparent 60%);
+    color: #FFFFFF;
+    padding: 34px 22px 30px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .hero p {
+    margin: 0 0 22px;
+    color: rgb(255 255 255 / .8);
+    font-size: 15px;
+    max-width: 560px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    appearance: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    min-height: 48px;
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-light {
+    background: #FFFFFF;
+    color: #102033;
+  }
+  .btn-ghost-dark {
+    background: rgb(255 255 255 / .14);
+    color: #FFFFFF;
+  }
+  .btn-primary {
+    background: var(--key);
+    color: var(--on-key);
+    width: 100%;
+  }
+  .btn-soft {
+    background: var(--fill);
+    color: var(--text);
+  }
+
+  .section-head {
+    margin-bottom: 16px;
+  }
+  .section-head h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  .pain-grid, .service-grid, .step-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tile {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .tile h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    letter-spacing: -0.015em;
+  }
+  .tile p {
+    margin: 0;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+  .step-num {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  /* Self diagnosis */
+  .diag-group {
+    margin-bottom: 16px;
+  }
+  .diag-label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+    font-weight: 600;
+  }
+  .diag-result {
+    background: var(--accent-soft);
+    border-radius: var(--radius-sm);
+    padding: 18px 16px;
+    margin-top: 12px;
+  }
+  .diag-result-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-text);
+    margin: 0 0 6px;
+  }
+  .diag-result-body {
+    font-size: 14px;
+    color: var(--text);
+    margin: 0 0 14px;
+  }
+  .diag-result-note {
+    font-size: 12px;
+    color: var(--quiet);
+    margin: 10px 0 0;
+  }
+
+  /* FAQ */
+  details {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 0;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details:last-child { margin-bottom: 0; }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 50px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 18px;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "−"; }
+  .faq-body {
+    padding: 0 16px 14px;
+    font-size: 14px;
+    color: var(--quiet);
+  }
+
+  /* Form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    min-height: 46px;
+    padding: 10px 14px;
+    outline: none;
+  }
+  .field textarea {
+    min-height: 88px;
+    resize: vertical;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--faint);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .consent-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--quiet);
+    margin: 4px 0 8px;
+  }
+  .consent-row input[type="checkbox"] {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1.5px solid var(--quiet);
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .consent-row input[type="checkbox"]:checked {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .consent-row input[type="checkbox"]:checked::after {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border-right: 2.2px solid var(--on-key);
+    border-bottom: 2.2px solid var(--on-key);
+    transform: rotate(42deg) translate(-1px, -1px);
+  }
+  .form-msg {
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 14px;
+    margin-top: 12px;
+    display: none;
+  }
+  .form-msg.ok {
+    display: block;
+    background: var(--ok-soft);
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .form-msg.err {
+    display: block;
+    background: color-mix(in srgb, var(--err) 12%, transparent);
+    color: var(--err);
+    font-weight: 600;
+  }
+  .draft-note {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 14px;
+  }
+  .saved-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .saved-item {
+    background: var(--fill);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .saved-item strong { color: var(--text); }
+  .saved-item span { color: var(--quiet); }
+
+  footer {
+    max-width: var(--maxw);
+    margin: 24px auto 0;
+    padding: 0 20px;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.7;
+  }
+
+  @media (min-width: 720px) {
+    .nav-links { display: flex; }
+    .hero { padding: 48px 40px 44px; }
+    .hero h1 { font-size: 36px; }
+    .card { padding: 30px 28px; }
+    .pain-grid, .service-grid { grid-template-columns: repeat(3, 1fr); }
+    .step-grid { grid-template-columns: repeat(4, 1fr); }
+    .form-grid { grid-template-columns: repeat(2, 1fr); }
+    .field.full { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span>정책금융파트너스.kr</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#services">서비스</a>
+        <a href="#diagnosis">자가진단</a>
+        <a href="#process">진행절차</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#consult" class="top-cta">무료 상담 신청</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="card hero">
+      <h1>대표님 사업의 돈맥경화,<br>맞는 정책자금부터 찾아드립니다.</h1>
+      <p>소상공인부터 중소기업까지, 업종·업력·자금 목적에 맞는 정부 정책자금·기업 인증·사업계획서 준비를 한 번에 점검해 드립니다.</p>
+      <div class="hero-actions">
+        <a href="#diagnosis" class="btn btn-light">30초 자가진단 시작</a>
+        <a href="#consult" class="btn btn-ghost-dark">바로 상담 신청하기</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="news2027-title">
+      <div class="section-head">
+        <h2 id="news2027-title">2027년 중소기업 정책자금 안내</h2>
+        <p>중소벤처기업부 공고 제2026-686호(2026.12.22 발표) · 1월 접수 일정 핵심 정리</p>
+      </div>
+      <div class="step-grid">
+        <div class="tile">
+          <span class="step-num">총 규모</span>
+          <h3>5조 2,506억 원</h3>
+          <p>직접·대리융자 4조 2,506억 + 이차보전 1조 원 (전년 대비 +18.5%)</p>
+        </div>
+        <div class="tile">
+          <span class="step-num">1월 접수</span>
+          <h3>서울·지방 1/4~5</h3>
+          <p>경기·인천 1/6~7 · 이후 매월 초 중진공 온라인 접수</p>
+        </div>
+        <div class="tile">
+          <span class="step-num">확대·신설</span>
+          <h3>청년창업 4,000억</h3>
+          <p>전년 대비 2배 확대·시설자금 신설 / 혁신기업 프로그램 1,000억 신설</p>
+        </div>
+        <div class="tile">
+          <span class="step-num">금리 인하</span>
+          <h3>긴급경영안정 -0.5%p</h3>
+          <p>일시적경영애로 금리 인하 (기존 잔액도 27년 1년간 0.5%p 감면)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="pain-title">
+      <div class="section-head">
+        <h2 id="pain-title">이런 대표님께 맞습니다</h2>
+        <p>혼자 공고 찾고 서류 맞추느라 시간 쓰시기 전에 방향부터 잡아 보세요.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="tile">
+          <h3>자금 여력이 빠듯한 분</h3>
+          <p>은행 추가 한도가 막혔거나 시중 금리가 부담돼 운전·시설자금 대안을 찾고 계신 대표님</p>
+        </div>
+        <div class="tile">
+          <h3>공고가 너무 복잡한 분</h3>
+          <p>중진공·소진공·신보·기보·지자체 자금 중 내 사업장에 해당되는 게 뭔지 헷갈리는 분</p>
+        </div>
+        <div class="tile">
+          <h3>인증·사업계획서가 막막한 분</h3>
+          <p>벤처·ISO·기업부설연구소 인증이나 지원사업 사업계획서를 처음 준비하시는 분</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="diagnosis" aria-labelledby="diag-title">
+      <div class="section-head">
+        <h2 id="diag-title">30초 자가진단</h2>
+        <p>세 가지만 골라 보시면 먼저 검토해 볼 만한 자금·지원 방향을 바로 정리해 드려요.</p>
+      </div>
+
+      <div class="diag-group">
+        <div class="diag-label">1. 사업자 유형</div>
+        <div class="chips" data-group="type">
+          <button type="button" class="chip" data-value="예비창업자" aria-pressed="false">예비창업자</button>
+          <button type="button" class="chip" data-value="소상공인·개인사업자" aria-pressed="true">소상공인·개인사업자</button>
+          <button type="button" class="chip" data-value="중소기업·법인" aria-pressed="false">중소기업·법인</button>
+        </div>
+      </div>
+
+      <div class="diag-group">
+        <div class="diag-label">2. 업력</div>
+        <div class="chips" data-group="age">
+          <button type="button" class="chip" data-value="1년 미만" aria-pressed="false">1년 미만</button>
+          <button type="button" class="chip" data-value="1~3년" aria-pressed="true">1~3년</button>
+          <button type="button" class="chip" data-value="3~7년" aria-pressed="false">3~7년</button>
+          <button type="button" class="chip" data-value="7년 이상" aria-pressed="false">7년 이상</button>
+        </div>
+      </div>
+
+      <div class="diag-group">
+        <div class="diag-label">3. 필요 목적</div>
+        <div class="chips" data-group="goal">
+          <button type="button" class="chip" data-value="운전자금" aria-pressed="true">운전자금</button>
+          <button type="button" class="chip" data-value="시설·설비자금" aria-pressed="false">시설·설비자금</button>
+          <button type="button" class="chip" data-value="기업 인증·연구소" aria-pressed="false">기업 인증·연구소</button>
+          <button type="button" class="chip" data-value="사업계획서·지원사업" aria-pressed="false">사업계획서·지원사업</button>
+        </div>
+      </div>
+
+      <div class="diag-result" id="diagResult" aria-live="polite">
+        <p class="diag-result-title" id="diagResultTitle"></p>
+        <p class="diag-result-body" id="diagResultBody"></p>
+        <button type="button" class="btn btn-primary" id="applyDiagBtn">이 조건으로 무료 상담 신청하기</button>
+        <p class="diag-result-note">※ 일반적인 검토 방향 안내이며, 실제 승인·한도·금리는 매출·신용·업종 및 기관 심사에 따라 달라집니다.</p>
+      </div>
+    </section>
+
+    <section class="card" id="services" aria-labelledby="svc-title">
+      <div class="section-head">
+        <h2 id="svc-title">주요 서비스</h2>
+        <p>상황에 맞춰 필요한 단계만 깔끔하게 안내합니다.</p>
+      </div>
+      <div class="service-grid">
+        <div class="tile">
+          <h3>정책자금 · 보증 진단</h3>
+          <p>소상공인시장진흥공단, 중소벤처기업진흥공단, 신보·기보, 지자체 이차보전 등 사업장에 맞는 자금 경로를 비교해 드립니다.</p>
+        </div>
+        <div class="tile">
+          <h3>기업 인증 · 연구소 · 특허</h3>
+          <p>벤처인증, ISO, 기업부설연구소 등 향후 정책자금과 입찰에 유리한 인증 요건과 준비 순서를 함께 검토합니다.</p>
+        </div>
+        <div class="tile">
+          <h3>사업계획서 · 서류 점검</h3>
+          <p>심사 기준에 맞춘 사업계획서 구조 정리, 제출 서류 체크리스트 점검 및 접수 후 사후 관리를 돕습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="process" aria-labelledby="proc-title">
+      <div class="section-head">
+        <h2 id="proc-title">진행 절차</h2>
+        <p>신청부터 사후 점검까지 4단계로 단순하게 진행됩니다.</p>
+      </div>
+      <div class="step-grid">
+        <div class="tile">
+          <span class="step-num">STEP 1</span>
+          <h3>간편 상담 신청</h3>
+          <p>업종·연락처·필요 자금 목적만 짧게 남겨 주세요.</p>
+        </div>
+        <div class="tile">
+          <span class="step-num">STEP 2</span>
+          <h3>현황 진단</h3>
+          <p>매출·업력·기존 부채·신용 현황을 기준으로 가능 경로를 확인합니다.</p>
+        </div>
+        <div class="tile">
+          <span class="step-num">STEP 3</span>
+          <h3>맞춤 전략 안내</h3>
+          <p>우선순위 자금과 필요 서류·인증 일정을 정리해 제안드립니다.</p>
+        </div>
+        <div class="tile">
+          <span class="step-num">STEP 4</span>
+          <h3>준비 · 사후 관리</h3>
+          <p>사업계획서·신청 서류 점검과 이후 일정까지 함께 챙깁니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <details>
+        <summary>초기 상담 신청에 비용이 드나요?</summary>
+        <div class="faq-body">초기 현황 확인 및 방향 안내 상담은 부담 없이 신청하실 수 있습니다. 별도 컨설팅·실무 지원이 필요한 경우 범위와 비용을 먼저 안내드린 뒤 진행 여부를 결정하실 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>기존 대출이 있어도 정책자금 검토가 가능한가요?</summary>
+        <div class="faq-body">기존 대출의 종류, 매출 규모, 업력, 신용 상태에 따라 추가 지원이나 보증·지자체 자금 검토 가능 여부가 달라집니다. 상담 시 정확한 조건을 기준으로 확인해 드립니다.</div>
+      </details>
+      <details>
+        <summary>어느 지역 사업장까지 상담할 수 있나요?</summary>
+        <div class="faq-body">수도권(부천·인천·서울·경기)은 물론 전국 사업장 모두 유선·온라인으로 1차 현황 진단이 가능합니다.</div>
+      </details>
+      <details>
+        <summary>미리 준비해 둘 서류가 있나요?</summary>
+        <div class="faq-body">첫 상담 신청 시에는 별도 서류가 필요 없습니다. 이후 상세 진단 단계에서 사업자등록증이나 매출 내역 등 기본 자료를 안내드립니다.</div>
+      </details>
+    </section>
+
+    <section class="card" id="consult" aria-labelledby="consult-title">
+      <div class="section-head">
+        <h2 id="consult-title">무료 상담 신청</h2>
+        <p>아래 버튼으로 공식 상담 신청서를 제출하시면 대표님께 바로 접수됩니다.</p>
+      </div>
+      <div style="margin-bottom: 18px;">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSemPm0RObT5HrSaelt6oYGUYrLMqupKA4ZFo4MSaMMvdA0Vdw/viewform" class="btn btn-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center;">💼 2027 정책자금 무료 상담 신청하기 (공식 구글폼)</a>
+      </div>
+      <form id="consultForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">대표자 성함 *</label>
+            <input id="fName" name="name" type="text" placeholder="예: 홍길동" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">연락처 *</label>
+            <input id="fPhone" name="phone" type="tel" placeholder="예: 010-0000-0000" required>
+          </div>
+          <div class="field">
+            <label for="fRegion">사업장 지역</label>
+            <input id="fRegion" name="region" type="text" placeholder="예: 경기 부천시">
+          </div>
+          <div class="field">
+            <label for="fBiz">업종 / 사업체명</label>
+            <input id="fBiz" name="biz" type="text" placeholder="예: 음식점 · OO상사">
+          </div>
+          <div class="field full">
+            <label for="fSummary">선택하신 진단 조건</label>
+            <input id="fSummary" name="summary" type="text" readonly>
+          </div>
+          <div class="field full">
+            <label for="fMemo">간단한 고민 / 필요 자금</label>
+            <textarea id="fMemo" name="memo" placeholder="예: 운전자금 5천만 원 정도 검토 중인데 가능한 자금이 있을까요?"></textarea>
+          </div>
+        </div>
+        <label class="consent-row">
+          <input id="fConsent" type="checkbox" required>
+          <span>상담 안내 목적의 개인정보 수집·이용에 동의합니다.</span>
+        </label>
+        <button type="submit" class="btn btn-primary">무료 상담 신청 접수하기</button>
+        <div id="formMsg" class="form-msg" role="status"></div>
+      </form>
+
+      <div class="draft-note">
+        실제 고객 DB는 위 <strong>공식 구글폼 상담 신청 버튼</strong>을 통해 Google 계정에 안전하게 수집됩니다. 아래 입력칸은 홈페이지 디자인 미리보기용 테스트 폼입니다.
+      </div>
+      <div id="savedList" class="saved-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>정책금융파트너스</strong> (정책금융파트너스.kr)<br>
+    대표 정홍주 · 사업자등록번호 306-16-80219 · 일반과세자<br>
+    서울특별시 강남구 선릉로93길 15, 6층 602호 (역삼동, JW타워)<br>
+    업태: 전문, 과학 및 기술서비스업 · 종목: 경영 컨설팅업<br>
+    대표전화: <a href="tel:1844-2885">1844-2885</a> · 이메일: <a href="mailto:finance6963@gmail.com">finance6963@gmail.com</a>
+  </footer>
+
+<script>
+(() => {
+  const state = {
+    type: "소상공인·개인사업자",
+    age: "1~3년",
+    goal: "운전자금"
+  };
+
+  function getRecommendation({ type, age, goal }) {
+    if (goal === "기업 인증·연구소") {
+      return {
+        title: `${type} · ${age} · 기업 인증/연구소 중심 검토`,
+        body: "벤처기업 확인, ISO 인증, 기업부설연구소 설립 요건부터 점검한 뒤 향후 정책자금 우대·공공입찰 가점과 연계하는 순서가 유리합니다."
+      };
+    }
+    if (goal === "사업계획서·지원사업") {
+      return {
+        title: `${type} · ${age} · 지원사업/사업계획서 준비`,
+        body: "예비·초기창업·소상공인 지원사업과 지자체 공고 중 지원 자격에 맞는 사업을 먼저 추린 뒤 PSST 등 심사 기준에 맞춘 사업계획서 구조를 잡는 것을 권해드립니다."
+      };
+    }
+    if (type === "예비창업자") {
+      return {
+        title: `예비창업자 · ${goal} 검토`,
+        body: "창업 전 단계에서는 예비창업패키지·청년/신규 창업자금과 지자체·지역신보 창업보증 조건을 함께 비교하고, 사업자 등록 시점과 자금 집행 순서를 맞추는 것이 핵심입니다."
+      };
+    }
+    if (type === "소상공인·개인사업자") {
+      return {
+        title: `소상공인·개인사업자 · ${age} · ${goal}`,
+        body: "소상공인시장진흥공단 정책자금, 지역신용보증재단 보증부 대출, 지자체 이차보전 자금을 중심으로 매출·업력·기존 부채 조건을 먼저 비교해 보는 것이 효율적입니다."
+      };
+    }
+    if (age === "7년 이상") {
+      return {
+        title: `중소기업·법인 · 7년 이상 · ${goal}`,
+        body: "중소벤처기업진흥공단 신시장/성장기 자금, 신용보증기금·기술보증기금 보증 상품, 기업 인증(이노비즈·메인비즈 등)과 연계한 자금 조달 전략을 함께 검토합니다."
+      };
+    }
+    return {
+      title: `중소기업·법인 · ${age} · ${goal}`,
+      body: "중소벤처기업진흥공단 창업·혁신성장 자금, 기술보증기금·신용보증기금 보증, 지자체 중소기업 육성자금을 업종과 재무 현황에 맞춰 우선순위로 비교합니다."
+    };
+  }
+
+  const titleEl = document.getElementById("diagResultTitle");
+  const bodyEl = document.getElementById("diagResultBody");
+  const summaryInput = document.getElementById("fSummary");
+
+  function renderDiag() {
+    const rec = getRecommendation(state);
+    titleEl.textContent = rec.title;
+    bodyEl.textContent = rec.body;
+    summaryInput.value = `${state.type} / ${state.age} / ${state.goal}`;
+  }
+
+  document.querySelectorAll(".chips").forEach(groupEl => {
+    const key = groupEl.dataset.group;
+    groupEl.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state[key] = btn.dataset.value;
+        groupEl.querySelectorAll(".chip").forEach(b => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderDiag();
+      });
+    });
+  });
+
+  document.getElementById("applyDiagBtn").addEventListener("click", () => {
+    renderDiag();
+    document.getElementById("consult").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => document.getElementById("fName").focus({ preventScroll: true }), 400);
+  });
+
+  const form = document.getElementById("consultForm");
+  const msgEl = document.getElementById("formMsg");
+  const savedListEl = document.getElementById("savedList");
+  const PREFIX = "pfp_lead_";
+
+  function loadLeads() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        try {
+          items.push({ key: k, ...JSON.parse(localStorage.getItem(k)) });
+        } catch {}
+      }
+    }
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    savedListEl.innerHTML = "";
+    items.slice(0, 5).forEach(item => {
+      const div = document.createElement("div");
+      div.className = "saved-item";
+      const strong = document.createElement("strong");
+      strong.textContent = `${item.name} (${item.phone})`;
+      const br = document.createElement("br");
+      const span = document.createElement("span");
+      span.textContent = `${item.summary}${item.region ? " · " + item.region : ""}${item.biz ? " · " + item.biz : ""}`;
+      div.append(strong, br, span);
+      savedListEl.appendChild(div);
+    });
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    msgEl.className = "form-msg";
+    const name = document.getElementById("fName").value.trim();
+    const phone = document.getElementById("fPhone").value.trim();
+    const region = document.getElementById("fRegion").value.trim();
+    const biz = document.getElementById("fBiz").value.trim();
+    const memo = document.getElementById("fMemo").value.trim();
+    const summary = summaryInput.value.trim();
+    const consent = document.getElementById("fConsent").checked;
+
+    if (!name || !phone) {
+      msgEl.classList.add("err");
+      msgEl.textContent = "대표자 성함과 연락처를 입력해 주세요.";
+      return;
+    }
+    if (!consent) {
+      msgEl.classList.add("err");
+      msgEl.textContent = "개인정보 수집·이용에 동의해 주세요.";
+      return;
+    }
+
+    const id = PREFIX + Date.now();
+    try {
+      localStorage.setItem(id, JSON.stringify({
+        ts: Date.now(), name, phone, region, biz, summary, memo
+      }));
+    } catch {}
+
+    msgEl.classList.add("ok");
+    msgEl.textContent = "상담 신청 초안이 접수되었습니다! (테스트 저장 완료)";
+    form.reset();
+    renderDiag();
+    loadLeads();
+  });
+
+  renderDiag();
+  loadLeads();
+})();
+</script>
+</body>
+</html>
